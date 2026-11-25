@@ -30,6 +30,7 @@
 - [x] 階段十四：頂部公告列改為平滑跑馬燈並移除右上角 Taiwan 時鐘（移除 `#taiwan-clock` 與 `updateClock()` 騰出完整寬度、實裝 `.animate-ticker` 純 CSS 左右滾動跑馬燈與觸碰暫停閱讀，PWA 快取推進為 `aacrt-guide-v2.20`）
 - [x] 階段十五：跑馬燈四語自動翻譯同步與題庫／iOS 體驗微調（`gas/Code.js` `doGet()` 導入 `LanguageApp.translate` 自動輸出 `ticker_en`/`ticker_ja`/`ticker_ko` 並部署至 GAS `10 版`、前端跑馬燈改為雲端文字保底同步、修復第 9 題日韓出席證明關鍵字、調整第 10 題交通順序並排除第 4 題筆電充電誤攔截、優化 `#oral-search-input`/`#poster-search-input` 16px 防 iOS 放大，PWA 快取推進為 `aacrt-guide-v2.21`）
 - [x] 階段十六：優化問答分廳路由、新增第 18 題摘要檢索指引與秀給外賓長文防誤觸（將第 3 題移至第 14 題後防提前攔截試片室/海報、新增第 18 題四語論文摘要檢索指引、`#show-guest-modal` 改為 `max-h-[72dvh]` 可滾動且 `stopPropagation()` 防誤觸關閉、口頭發表搜尋納入題目與會議室、冷卻縮短至 `1500ms` 並四語化，PWA 快取推進為 `aacrt-guide-v2.22`）
+- [x] 階段十七：打通第 2 層雲端 Gemini 3.8 Flash 實戰對話與三重費用落日保險（建立 AI Studio 專屬金鑰 `AACRT-2027` 並設定 Google Cloud 強制支出上限 `NT$2,000`＋確認預付餘額 `$600 TWD`、將 `gas/Code.js` 從 `gemini-2.5-flash` 升級為 `gemini-3.8-flash` 並部署至 GAS `13 版`實測四語回覆成功、新增 `installKeyRevokeTrigger` / `revokeGeminiKey` 排程於 2027/04/27 00:30 自動刪除 `GEMINI_API_KEY` 與 `testGeminiConnection` 診斷函式）
 
 ## 資料夾結構
 ```text

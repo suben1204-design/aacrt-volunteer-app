@@ -252,6 +252,14 @@ function doPost(e) {
 }
 
 /**
+ * 測試專用：檢查 GEMINI_API_KEY 與 Gemini 連線狀態（不記錄、純診斷）
+ */
+function testGeminiConnection() {
+  var res = handleCloudAiQuery("Hello, please greet AACRT guests in 1 sentence.", "zh-TW");
+  Logger.log(JSON.stringify(res));
+}
+
+/**
  * 處理雲端智慧大腦問答 (若有設定 GEMINI_API_KEY 則呼叫，否則提供四語外交導流)
  */
 function handleCloudAiQuery(query, lang) {
@@ -265,7 +273,7 @@ function handleCloudAiQuery(query, lang) {
         "Attendee preferred language: " + lang + "\n" +
         "Query: " + query;
 
-      var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey.trim();
+      var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + apiKey.trim();
       var reqPayload = {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: "application/json" }
@@ -294,10 +302,14 @@ function handleCloudAiQuery(query, lang) {
             };
           }
         }
+      } else {
+        Logger.log("Gemini HTTP " + res.getResponseCode() + ": " + res.getContentText());
       }
     } catch (e) {
       Logger.log("Gemini API error: " + e.toString());
     }
+  } else {
+    Logger.log("GEMINI_API_KEY 未設定或為空白");
   }
 
   // 預設外交導流四語回覆包
@@ -307,6 +319,41 @@ function handleCloudAiQuery(query, lang) {
     "ja": "このご質問は大会の最新スケジュールまたは特定の詳細に関するものです。記録いたしましたので、1階または7階の「大会公式インフォメーションデスク」でスタッフにご確認いただくことをお勧めします。",
     "ko": "해당 문의는 대회의 최신 일정 또는 특정 세부 사항과 관련되어 있어 기록되었습니다. 즉각적인 확인을 위해 1층 또는 7층의 '대회 공식 안내 데스크'를 방문해 주시기 바랍니다."
   };
+}
+
+/**
+ * 落日保險 B：2027/04/27 00:30 (台北時間) 自動刪除指令碼屬性 GEMINI_API_KEY，
+ * 並寄信提醒幹部到 Google AI Studio 手動刪除專用 Key（真正作廢）。
+ * 使用方式：在 Apps Script 編輯器選擇 installKeyRevokeTrigger 執行「一次」並授權。
+ */
+var KEY_REVOKE_TIME = "2027-04-27T00:30:00+08:00";
+
+function installKeyRevokeTrigger() {
+  var triggers = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < triggers.length; i++) {
+    if (triggers[i].getHandlerFunction() === "revokeGeminiKey") {
+      ScriptApp.deleteTrigger(triggers[i]);
+    }
+  }
+  ScriptApp.newTrigger("revokeGeminiKey")
+    .timeBased()
+    .at(new Date(KEY_REVOKE_TIME))
+    .create();
+  Logger.log("已安裝落日觸發器，將於 " + KEY_REVOKE_TIME + " 刪除 GEMINI_API_KEY");
+}
+
+function revokeGeminiKey() {
+  PropertiesService.getScriptProperties().deleteProperty("GEMINI_API_KEY");
+  try {
+    MailApp.sendEmail(
+      LEADER_EMAIL,
+      "【2027 AACRT】Gemini API Key 已自動自 GAS 移除",
+      "GAS 指令碼屬性 GEMINI_API_KEY 已於落日時間自動刪除，APP 不會再呼叫 Gemini。\n\n" +
+      "請別忘了到 https://aistudio.google.com/api-keys 刪除 AACRT 專用的 API Key（或整個 AACRT-2027 專案），Key 才算真正作廢。"
+    );
+  } catch (e) {
+    Logger.log("Failed to send revoke notice: " + e.toString());
+  }
 }
 
 /**
