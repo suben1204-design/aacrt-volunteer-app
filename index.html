@@ -1819,21 +1819,19 @@
 
         return `
           <div onclick="openPaperMediaLightbox(this.dataset.paperId, 'poster')" data-paper-id="${cleanId}" class="p-2.5 bg-white hover:bg-cyan-50/60 rounded-xl border border-slate-200 hover:border-cyan-400 active:scale-[0.99] cursor-pointer transition-all flex items-center justify-between w-full shadow-sm gap-2">
-            <!-- 左側：論文編號 -->
-            <span class="text-[11px] font-mono font-black text-cyan-900 bg-cyan-100/90 px-2.5 py-0.5 rounded border border-cyan-300 shrink-0">
-              <span class="text-[9px] text-cyan-700 mr-0.5">${labels.paperId}:</span>${cleanId}
+            <!-- 左側：編號 -->
+            <span class="text-[11px] font-mono font-black text-cyan-900 bg-cyan-100/90 px-2 py-0.5 rounded border border-cyan-300 shrink-0">
+              <span class="text-[9px] text-cyan-700 mr-0.5">${labels.posterPaperId}:</span>${cleanId}
             </span>
-            <!-- 右側：報告者姓名 + 檢視海報標籤 -->
-            <div class="flex items-center space-x-2 min-w-0 justify-end">
-              <div class="flex items-center space-x-1 min-w-0">
-                <i class="fa-solid fa-user text-cyan-700 text-xs shrink-0"></i>
-                <span class="text-slate-400 text-[10px] shrink-0">${labels.speaker}:</span>
-                <span class="font-extrabold text-slate-900 text-xs truncate">${cleanSpeaker}</span>
-              </div>
-              <span class="text-[10px] font-bold text-cyan-800 bg-cyan-100/80 px-2 py-0.5 rounded-lg border border-cyan-200 shrink-0 flex items-center gap-1">
-                <i class="fa-regular fa-image text-[10px]"></i>${labels.viewPoster}
-              </span>
+            <!-- 中間：報告者全名（完整呈現不截斷） -->
+            <div class="flex items-center space-x-1 min-w-0 flex-1">
+              <i class="fa-solid fa-user text-cyan-700 text-[11px] shrink-0"></i>
+              <span class="font-extrabold text-slate-900 text-xs break-words leading-snug">${cleanSpeaker}</span>
             </div>
+            <!-- 右側：檢測按鈕 -->
+            <span class="text-[10px] font-bold text-cyan-800 bg-cyan-100/80 px-2 py-0.5 rounded-lg border border-cyan-200 shrink-0 flex items-center gap-1">
+              <i class="fa-regular fa-image text-[10px]"></i>${labels.viewPoster}
+            </span>
           </div>
         `;
       }).join('');
@@ -1845,13 +1843,14 @@
           room: '会場',
           chairs: '座長',
           paperId: '論文番号',
+          posterPaperId: '番号',
           speaker: '発表者',
           time: '発表時間',
           title: '演題名',
           oralBadge: '口頭',
           defaultChair: '座長',
           viewAbstract: '抄録表示',
-          viewPoster: 'ポスター',
+          viewPoster: '表示',
           emptyOralTitle: '口頭発表データのアップロード待ち (Google Sheets / Excel)',
           emptyOralSub: 'データ登録後、即時に検索が有効になります',
           emptyPosterTitle: 'ポスター発表データのアップロード待ち (Google Sheets / Excel)',
@@ -1863,13 +1862,14 @@
           room: '회의실',
           chairs: '좌장',
           paperId: '논문번호',
+          posterPaperId: '번호',
           speaker: '발표자',
           time: '발표시간',
           title: '발표제목',
           oralBadge: '구연',
           defaultChair: '좌장',
           viewAbstract: '초록 보기',
-          viewPoster: '포스터',
+          viewPoster: '보기',
           emptyOralTitle: '구연 발표 데이터 업로드 대기 중 (Google Sheets / Excel)',
           emptyOralSub: '데이터가 업로드되면 즉시 검색이 활성화됩니다',
           emptyPosterTitle: '포스터 발표 데이터 업로드 대기 중 (Google Sheets / Excel)',
@@ -1881,13 +1881,14 @@
           room: 'ห้อง',
           chairs: 'ประธาน',
           paperId: 'รหัส',
+          posterPaperId: 'รหัส',
           speaker: 'ผู้นำเสนอ',
           time: 'เวลา',
           title: 'หัวข้อ',
           oralBadge: 'Oral',
           defaultChair: 'ประธานเซสชัน',
           viewAbstract: 'ดูบทคัดย่อ',
-          viewPoster: 'ดูโปสเตอร์',
+          viewPoster: 'ดูภาพ',
           emptyOralTitle: 'กำลังรอข้อมูลการนำเสนอปากเปล่า',
           emptyOralSub: 'ระบบค้นหาจะเปิดใช้งานทันทีเมื่ออัปโหลดข้อมูล',
           emptyPosterTitle: 'กำลังรอข้อมูลการนำเสนอโปสเตอร์',
@@ -1899,13 +1900,14 @@
           room: 'Phòng',
           chairs: 'Chủ tọa',
           paperId: 'Mã bài',
+          posterPaperId: 'Mã',
           speaker: 'Tác giả',
           time: 'Thời gian',
           title: 'Tiêu đề',
           oralBadge: 'Oral',
           defaultChair: 'Chủ tọa phiên',
           viewAbstract: 'Tóm tắt',
-          viewPoster: 'Xem Poster',
+          viewPoster: 'Xem',
           emptyOralTitle: 'Đang chờ dữ liệu báo cáo Oral',
           emptyOralSub: 'Tìm kiếm sẽ tự động kích hoạt khi có dữ liệu',
           emptyPosterTitle: 'Đang chờ dữ liệu Poster',
@@ -1917,13 +1919,14 @@
           room: 'Room',
           chairs: 'Chairs',
           paperId: 'Paper ID',
+          posterPaperId: 'ID',
           speaker: 'Presenter',
           time: 'Time',
           title: 'Title',
           oralBadge: 'Oral',
           defaultChair: 'Session Chair',
           viewAbstract: 'Abstract',
-          viewPoster: 'Poster',
+          viewPoster: 'View',
           emptyOralTitle: 'Awaiting Oral Presentation Data (Google Sheets / Excel)',
           emptyOralSub: 'Search will be enabled automatically once data is uploaded',
           emptyPosterTitle: 'Awaiting Poster Presentation Data (Google Sheets / Excel)',
@@ -1935,13 +1938,14 @@
           room: '會議室',
           chairs: '座長',
           paperId: '論文編號',
+          posterPaperId: '編號',
           speaker: '報告者',
           time: '發表時間',
           title: '發表題目',
           oralBadge: '口頭',
           defaultChair: '大會座長',
           viewAbstract: '檢視摘要',
-          viewPoster: '檢視海報',
+          viewPoster: '檢測',
           emptyOralTitle: '等待上傳口頭發表資料 (Google Sheets / Excel)',
           emptyOralSub: '待資料上傳後即刻同步啟用檢索',
           emptyPosterTitle: '等待上傳海報發表資料 (Google Sheets / Excel)',
@@ -3597,7 +3601,7 @@
     // Register Service Worker for PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=2.24').then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=2.25').then(reg => {
           reg.update();
         }).catch(err => {
           console.log('SW registration note: ', err);
