@@ -31,6 +31,7 @@
 - [x] 階段十五：跑馬燈四語自動翻譯同步與題庫／iOS 體驗微調（`gas/Code.js` `doGet()` 導入 `LanguageApp.translate` 自動輸出 `ticker_en`/`ticker_ja`/`ticker_ko` 並部署至 GAS `10 版`、前端跑馬燈改為雲端文字保底同步、修復第 9 題日韓出席證明關鍵字、調整第 10 題交通順序並排除第 4 題筆電充電誤攔截、優化 `#oral-search-input`/`#poster-search-input` 16px 防 iOS 放大，PWA 快取推進為 `aacrt-guide-v2.21`）
 - [x] 階段十六：優化問答分廳路由、新增第 18 題摘要檢索指引與秀給外賓長文防誤觸（將第 3 題移至第 14 題後防提前攔截試片室/海報、新增第 18 題四語論文摘要檢索指引、`#show-guest-modal` 改為 `max-h-[72dvh]` 可滾動且 `stopPropagation()` 防誤觸關閉、口頭發表搜尋納入題目與會議室、冷卻縮短至 `1500ms` 並四語化，PWA 快取推進為 `aacrt-guide-v2.22`）
 - [x] 階段十七：打通第 2 層雲端 Gemini 3.8 Flash 實戰對話與三重費用落日保險（建立 AI Studio 專屬金鑰 `AACRT-2027` 並設定 Google Cloud 強制支出上限 `NT$2,000`＋確認預付餘額 `$600 TWD`、將 `gas/Code.js` 從 `gemini-2.5-flash` 升級為 `gemini-3.8-flash` 並部署至 GAS `13 版`實測四語回覆成功、新增 `installKeyRevokeTrigger` / `revokeGeminiKey` 排程於 2027/04/27 00:30 自動刪除 `GEMINI_API_KEY` 與 `testGeminiConnection` 診斷函式）
+- [x] 階段十八：海報／口頭點開看圖、卡片重排、6 國語言全面升級與行程 Excel 母檔建置（建立 `docs/posters/` 與 `docs/orals/` 並支援通用雙指縮放燈箱點圖預覽與無圖降級；將論文摘要檢索卡片移至第 2 張並順延序號；新增泰語 `th` 與越南語 `vi` 升級 6 國語言含 Google Fonts、語音輸入朗讀、19 題大腦與 GAS 6 語跑馬燈/Gemini 實測通過；依 `2027 AACRT_1026.pdf` 產出 40 筆 `Excel-我的行程-2027 AACRT.xlsx` 母檔，PWA 快取推進為 `aacrt-guide-v2.24`）
 
 ## 資料夾結構
 ```text
@@ -45,7 +46,9 @@ AACRT-志工APP工具/
 │   ├── 1_agenda.pdf
 │   ├── 2_floor_map.pdf
 │   ├── 2_floor_map_7f.jpg
-│   └── 3_handbook.pdf
+│   ├── 3_handbook.pdf
+│   ├── orals/                         # 口頭發表摘要 JPG 圖檔（<論文編號>.jpg，點到才載入）
+│   └── posters/                       # 海報發表 JPG 圖檔（<論文編號>.jpg，點到才載入）
 ├── scripts/
 │   └── compile_brain.py               # 創作庫多檔案一鍵自動提煉編譯腳本（含舊版歸檔）
 ├── Clipping-外部素材層/                # 外部參考（南港 2 館動線圖、北捷/機捷外語指引）
@@ -54,6 +57,7 @@ AACRT-志工APP工具/
 │   └── _archive/                      # 舊版本自動封存區（防版本衝突）
 ├── 知識庫-AI 提煉層/                  # AI 提煉之大會精華大腦（aacrt_brain.json v1.04）
 ├── 產出-成果層/                       # 交付成果、名牌背卡 QR Code 向量印刷圖檔
+├── APP 修改版本/                      # APP 版本演進比較圖與修改紀錄（以當日日期 YYYY-MM-DD 命名）
 ├── assets/                            # 多媒體資產（images / audio / video）
 └── rdq/                               # RDQ 需求探索規格卡
 ```
@@ -68,6 +72,7 @@ AACRT-志工APP工具/
 
 ## 工作約定
 - 任何 Agent、任何電腦：**開工先讀 `handoff.md`，收工必更新 `handoff.md`**
+- 產出「APP 版本比較圖／修改紀錄」時，一律直接存放於 `APP 修改版本/` 資料夾，檔名使用當日日期（例如 `2026-11-26.md`）
 - 修改共用檔案前先讀最新內容，避免覆蓋其他 Agent 的變更
 - 所有回應與文件使用繁體中文
 - 修改前先確認計畫，優先保留原有資料結構

@@ -86,7 +86,7 @@ function doGet(e) {
     }
 
     var cache = CacheService.getScriptCache();
-    var cacheKey = "AACRT_GET_CACHE_V2";
+    var cacheKey = "AACRT_GET_CACHE_V3";
     var cachedJson = cache.get(cacheKey);
     if (cachedJson) {
       return ContentService.createTextOutput(cachedJson)
@@ -116,14 +116,18 @@ function doGet(e) {
       }
     }
 
-    // 自動翻譯跑馬燈為英、日、韓三語（含容錯保護，並隨同寫入 60 秒快取避免重複耗用配額）
+    // 自動翻譯跑馬燈為英、日、韓、泰、越五語（含容錯保護，並隨同寫入 60 秒快取避免重複耗用配額）
     var tickerEn = ticker;
     var tickerJa = ticker;
     var tickerKo = ticker;
+    var tickerTh = ticker;
+    var tickerVi = ticker;
     try {
       tickerEn = LanguageApp.translate(ticker, "zh-TW", "en");
       tickerJa = LanguageApp.translate(ticker, "zh-TW", "ja");
       tickerKo = LanguageApp.translate(ticker, "zh-TW", "ko");
+      tickerTh = LanguageApp.translate(ticker, "zh-TW", "th");
+      tickerVi = LanguageApp.translate(ticker, "zh-TW", "vi");
     } catch (transErr) {
       Logger.log("LanguageApp translate warning: " + transErr.toString());
     }
@@ -137,6 +141,8 @@ function doGet(e) {
       ticker_en: tickerEn,
       ticker_ja: tickerJa,
       ticker_ko: tickerKo,
+      ticker_th: tickerTh,
+      ticker_vi: tickerVi,
       version: version,
       allow_query: true,
       top_queries: topQueries,
@@ -269,7 +275,7 @@ function handleCloudAiQuery(query, lang) {
       var prompt = "You are the official AI concierge for the 2027 AACRT (26th Asia-Australasia Conference of Radiographers and Radiological Technologists) & TWSRT 60th Annual Meeting at Taipei Nangang Exhibition Center Hall 2 (TaiNEX 2), Taipei, Taiwan (April 23-25, 2027).\n" +
         "Answer the attendee query clearly, politely, and concisely in a diplomatic tone.\n" +
         "Do NOT invent specific schedules, room numbers, or policies you were not given; if uncertain, advise visiting the Official Information Desk at 1F Lobby or 7F Foyer.\n" +
-        "Output ONLY a valid JSON object with exact four keys: \"zh-TW\", \"en\", \"ja\", \"ko\".\n\n" +
+        "Output ONLY a valid JSON object with exact six keys: \"zh-TW\", \"en\", \"ja\", \"ko\", \"th\", \"vi\".\n\n" +
         "Attendee preferred language: " + lang + "\n" +
         "Query: " + query;
 
@@ -298,7 +304,9 @@ function handleCloudAiQuery(query, lang) {
               "zh-TW": parsed["zh-TW"],
               "en": parsed["en"],
               "ja": parsed["ja"] || parsed["en"],
-              "ko": parsed["ko"] || parsed["en"]
+              "ko": parsed["ko"] || parsed["en"],
+              "th": parsed["th"] || parsed["en"],
+              "vi": parsed["vi"] || parsed["en"]
             };
           }
         }
@@ -312,12 +320,14 @@ function handleCloudAiQuery(query, lang) {
     Logger.log("GEMINI_API_KEY 未設定或為空白");
   }
 
-  // 預設外交導流四語回覆包
+  // 預設外交導流六語回覆包
   return {
     "zh-TW": "這項問題涉及大會最新即時安排或特定專屬細節，已為您記錄並同步回報！建議您可直接前往 7 樓或 1 樓「大會官方諮詢服務台」，將由現場幹部為您即時確認處置。",
     "en": "This inquiry involves the latest conference arrangements or specific details, and has been logged! We recommend visiting the Official Information Desk on the 1st or 7th floor for immediate assistance.",
     "ja": "このご質問は大会の最新スケジュールまたは特定の詳細に関するものです。記録いたしましたので、1階または7階の「大会公式インフォメーションデスク」でスタッフにご確認いただくことをお勧めします。",
-    "ko": "해당 문의는 대회의 최신 일정 또는 특정 세부 사항과 관련되어 있어 기록되었습니다. 즉각적인 확인을 위해 1층 또는 7층의 '대회 공식 안내 데스크'를 방문해 주시기 바랍니다."
+    "ko": "해당 문의는 대회의 최신 일정 또는 특정 세부 사항과 관련되어 있어 기록되었습니다. 즉각적인 확인을 위해 1층 또는 7층의 '대회 공식 안내 데스크'를 방문해 주시기 바랍니다.",
+    "th": "คำถามนี้เกี่ยวข้องกับกำหนดการล่าสุดหรือรายละเอียดเฉพาะของงานประชุม ระบบได้บันทึกข้อมูลไว้แล้ว ขอแนะนำให้ท่านติดต่อที่เคาน์เตอร์ประชาสัมพันธ์ (Information Desk) ชั้น 1 หรือชั้น 7 เพื่อรับความช่วยเหลือทันที",
+    "vi": "Câu hỏi này liên quan đến lịch trình mới nhất hoặc chi tiết cụ thể của hội nghị và đã được ghi nhận. Vui lòng đến Quầy Thông Tin (Information Desk) tại tầng 1 hoặc tầng 7 để được hỗ trợ trực tiếp ngay lập tức."
   };
 }
 
