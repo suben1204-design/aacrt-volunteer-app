@@ -218,54 +218,14 @@
         </div>
 
         <!-- ========================================== -->
-        <!-- 第一區：「1、口頭發表」獨立查詢專區 (Oral) -->
+        <!-- 第一區：「1、海報發表」獨立查詢專區 (Poster) -->
         <!-- ========================================== -->
-        <div id="oral-search-section" class="p-3 bg-amber-50/40 rounded-2xl border border-amber-200/80 mb-4 shadow-sm">
-          <!-- 區塊標題列 -->
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center space-x-1.5">
-              <i class="fa-solid fa-chalkboard-user text-amber-600 text-xs"></i>
-              <h4 id="oral-section-title" class="text-xs font-black text-amber-950">1、口頭發表 (Oral)</h4>
-              <span id="oral-total-badge" class="text-[10px] bg-amber-100 text-amber-900 font-bold px-1.5 py-0.2 rounded-full border border-amber-300">74 篇</span>
-            </div>
-            <span id="oral-hint-badge" class="text-[10px] text-amber-700 font-medium">完整 6 項資訊</span>
-          </div>
-
-          <!-- 獨立搜尋輸入列 + 查詢按鈕 -->
-          <div class="flex items-center space-x-1.5 mb-2">
-            <div class="relative flex-1 flex items-center">
-              <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-400 text-xs"></i>
-              <input id="oral-search-input" type="text" oninput="handleOralSearchInput(this.value)" onkeydown="if(event.key==='Enter') executeOralSearch()" placeholder="輸入口頭論文編號或報告者..." class="w-full pl-8 pr-8 py-2 bg-white border border-slate-200 focus:border-amber-500 rounded-xl text-base sm:text-xs text-slate-800 placeholder-slate-400 focus:outline-none transition-all font-medium">
-              <button id="oral-clear-btn" onclick="clearOralSearch()" class="hidden absolute right-2 w-5 h-5 rounded-full bg-slate-300 text-white hover:bg-slate-400 flex items-center justify-center text-[10px]">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-            <button onclick="executeOralSearch()" id="oral-search-btn" class="px-3.5 py-2 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-600 hover:to-amber-500 text-slate-950 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center space-x-1 shrink-0">
-              <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
-              <span id="oral-search-btn-text">查詢</span>
-            </button>
-          </div>
-
-          <!-- 結果計數 -->
-          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1.5 px-0.5">
-            <span id="oral-results-count" class="font-bold text-amber-900">顯示 74 篇口頭發表</span>
-          </div>
-
-          <!-- 獨立結果滾動列表 (max-h-64) -->
-          <div id="oral-results-list" class="space-y-2.5 max-h-64 overflow-y-auto no-scrollbar pr-0.5">
-            <!-- Rendered dynamically by JavaScript -->
-          </div>
-        </div>
-
-        <!-- ========================================== -->
-        <!-- 第二區：「2、海報發表」獨立查詢專區 (Poster) -->
-        <!-- ========================================== -->
-        <div id="poster-search-section" class="p-3 bg-cyan-50/40 rounded-2xl border border-cyan-200/80 shadow-sm">
+        <div id="poster-search-section" class="p-3 bg-cyan-50/40 rounded-2xl border border-cyan-200/80 mb-4 shadow-sm">
           <!-- 區塊標題列 -->
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center space-x-1.5">
               <i class="fa-solid fa-image text-cyan-600 text-xs"></i>
-              <h4 id="poster-section-title" class="text-xs font-black text-cyan-950">2、海報發表 (Poster)</h4>
+              <h4 id="poster-section-title" class="text-xs font-black text-cyan-950">1、海報發表 (Poster)</h4>
               <span id="poster-total-badge" class="text-[10px] bg-cyan-100 text-cyan-900 font-bold px-1.5 py-0.2 rounded-full border border-cyan-300">143 篇</span>
             </div>
             <span id="poster-hint-badge" class="text-[10px] text-cyan-800 font-medium">1F 海報展區 12:30-13:30 交流</span>
@@ -293,6 +253,46 @@
 
           <!-- 獨立結果滾動列表 (max-h-64) -->
           <div id="poster-results-list" class="space-y-2 max-h-64 overflow-y-auto no-scrollbar pr-0.5">
+            <!-- Rendered dynamically by JavaScript -->
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 第二區：「2、口頭發表」獨立查詢專區 (Oral) -->
+        <!-- ========================================== -->
+        <div id="oral-search-section" class="p-3 bg-amber-50/40 rounded-2xl border border-amber-200/80 shadow-sm">
+          <!-- 區塊標題列 -->
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center space-x-1.5">
+              <i class="fa-solid fa-chalkboard-user text-amber-600 text-xs"></i>
+              <h4 id="oral-section-title" class="text-xs font-black text-amber-950">2、口頭發表 (Oral)</h4>
+              <span id="oral-total-badge" class="text-[10px] bg-amber-100 text-amber-900 font-bold px-1.5 py-0.2 rounded-full border border-amber-300">74 篇</span>
+            </div>
+            <span id="oral-hint-badge" class="text-[10px] text-amber-700 font-medium">完整 6 項資訊</span>
+          </div>
+
+          <!-- 獨立搜尋輸入列 + 查詢按鈕 -->
+          <div class="flex items-center space-x-1.5 mb-2">
+            <div class="relative flex-1 flex items-center">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-400 text-xs"></i>
+              <input id="oral-search-input" type="text" oninput="handleOralSearchInput(this.value)" onkeydown="if(event.key==='Enter') executeOralSearch()" placeholder="輸入口頭論文編號或報告者..." class="w-full pl-8 pr-8 py-2 bg-white border border-slate-200 focus:border-amber-500 rounded-xl text-base sm:text-xs text-slate-800 placeholder-slate-400 focus:outline-none transition-all font-medium">
+              <button id="oral-clear-btn" onclick="clearOralSearch()" class="hidden absolute right-2 w-5 h-5 rounded-full bg-slate-300 text-white hover:bg-slate-400 flex items-center justify-center text-[10px]">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <button onclick="executeOralSearch()" id="oral-search-btn" class="px-3.5 py-2 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-600 hover:to-amber-500 text-slate-950 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center space-x-1 shrink-0">
+              <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
+              <span id="oral-search-btn-text">查詢</span>
+            </button>
+          </div>
+
+          <!-- 結果計數 -->
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1.5 px-0.5">
+            <span id="oral-results-count" class="font-bold text-amber-900">顯示 74 篇口頭發表</span>
+          </div>
+
+          <!-- 獨立結果滾動列表 (max-h-64) -->
+          <div id="oral-results-list" class="space-y-2.5 max-h-64 overflow-y-auto no-scrollbar pr-0.5">
             <!-- Rendered dynamically by JavaScript -->
           </div>
         </div>
@@ -1823,12 +1823,13 @@
             <span class="text-[11px] font-mono font-black text-cyan-900 bg-cyan-100/90 px-2 py-0.5 rounded border border-cyan-300 shrink-0">
               <span class="text-[9px] text-cyan-700 mr-0.5">${labels.posterPaperId}:</span>${cleanId}
             </span>
-            <!-- 中間：報告者全名（完整呈現不截斷） -->
+            <!-- 中間：報告者: 全名（完整呈現不截斷） -->
             <div class="flex items-center space-x-1 min-w-0 flex-1">
               <i class="fa-solid fa-user text-cyan-700 text-[11px] shrink-0"></i>
+              <span class="text-slate-400 text-[10px] shrink-0">${labels.speaker}:</span>
               <span class="font-extrabold text-slate-900 text-xs break-words leading-snug">${cleanSpeaker}</span>
             </div>
-            <!-- 右側：檢測按鈕 -->
+            <!-- 右側：檢視按鈕 -->
             <span class="text-[10px] font-bold text-cyan-800 bg-cyan-100/80 px-2 py-0.5 rounded-lg border border-cyan-200 shrink-0 flex items-center gap-1">
               <i class="fa-regular fa-image text-[10px]"></i>${labels.viewPoster}
             </span>
@@ -1945,7 +1946,7 @@
           oralBadge: '口頭',
           defaultChair: '大會座長',
           viewAbstract: '檢視摘要',
-          viewPoster: '檢測',
+          viewPoster: '檢視',
           emptyOralTitle: '等待上傳口頭發表資料 (Google Sheets / Excel)',
           emptyOralSub: '待資料上傳後即刻同步啟用檢索',
           emptyPosterTitle: '等待上傳海報發表資料 (Google Sheets / Excel)',
@@ -2081,8 +2082,8 @@
           lightboxFallbackSub: '若尚未放入實體圖檔，請點擊下方 PDF 下載按鈕查閱。',
           abstractCardTitle: '2、學術論文摘要即時檢索 (Abstract Search)',
           abstractCardDesc: '即時檢索口頭與海報發表論文。請直接在下方對應的「口頭發表」或「海報發表」專區輸入論文編號或報告者姓名查詢。',
-          oralSectionTitle: '1、口頭發表 (Oral)',
-          posterSectionTitle: '2、海報發表 (Poster)',
+          oralSectionTitle: '2、口頭發表 (Oral)',
+          posterSectionTitle: '1、海報發表 (Poster)',
           oralSearchPlaceholder: '輸入口頭論文編號或報告者...',
           posterSearchPlaceholder: '輸入海報論文編號或報告者...',
           searchBtnText: '查詢',
@@ -2166,8 +2167,8 @@
           lightboxFallbackSub: 'If map image is not yet placed, tap PDF download below.',
           abstractCardTitle: '2. Scientific Abstracts Search',
           abstractCardDesc: 'Instant search across oral and poster abstracts. Enter Paper ID or Presenter directly in the respective zones below.',
-          oralSectionTitle: '1. Oral Presentation (Oral)',
-          posterSectionTitle: '2. Poster Presentation (Poster)',
+          oralSectionTitle: '2. Oral Presentation (Oral)',
+          posterSectionTitle: '1. Poster Presentation (Poster)',
           oralSearchPlaceholder: 'Search oral by paper ID or presenter...',
           posterSearchPlaceholder: 'Search poster by paper ID or presenter...',
           searchBtnText: 'Search',
@@ -2251,8 +2252,8 @@
           lightboxFallbackSub: '画像が表示されない場合は下のPDF版をご覧ください。',
           abstractCardTitle: '2. 学術論文抄録即時検索 (Abstract Search)',
           abstractCardDesc: '口頭発表およびポスター発表の即時検索。下の各専用ゾーンにて論文番号または発表者氏名を入力して検索してください。',
-          oralSectionTitle: '1. 口頭発表 (Oral)',
-          posterSectionTitle: '2. ポスター発表 (Poster)',
+          oralSectionTitle: '2. 口頭発表 (Oral)',
+          posterSectionTitle: '1. ポスター発表 (Poster)',
           oralSearchPlaceholder: '口頭論文番号または発表者を入力...',
           posterSearchPlaceholder: 'ポスター論文番号または発表者を入力...',
           searchBtnText: '検索',
@@ -2336,8 +2337,8 @@
           lightboxFallbackSub: '이미지가 표시되지 않을 경우 아래 PDF 다운로드를 이용하세요.',
           abstractCardTitle: '2. 학술대회 논문 초록 즉시 검색 (Abstract Search)',
           abstractCardDesc: '구연 및 포스터 발표 논문 즉시 검색. 아래 전용 구역에서 논문 번호 또는 발표자 이름을 입력하여 검색하세요.',
-          oralSectionTitle: '1. 구연 발표 (Oral)',
-          posterSectionTitle: '2. 포스터 발표 (Poster)',
+          oralSectionTitle: '2. 구연 발표 (Oral)',
+          posterSectionTitle: '1. 포스터 발표 (Poster)',
           oralSearchPlaceholder: '구연 논문 번호 또는 발표자 입력...',
           posterSearchPlaceholder: '포스터 논문 번호 또는 발표자 입력...',
           searchBtnText: '검색',
@@ -2421,8 +2422,8 @@
           lightboxFallbackSub: 'หากยังไม่แสดงรูปภาพ กรุณาดาวน์โหลดไฟล์ PDF ด้านล่าง',
           abstractCardTitle: '2. ค้นหาบทคัดย่อวิชาการ (Abstract Search)',
           abstractCardDesc: 'ค้นหาบทคัดย่อปากเปล่าและโปสเตอร์ พิมพ์รหัสบทความหรือชื่อผู้นำเสนอในช่องด้านล่าง',
-          oralSectionTitle: '1. การนำเสนอปากเปล่า (Oral)',
-          posterSectionTitle: '2. การนำเสนอโปสเตอร์ (Poster)',
+          oralSectionTitle: '2. การนำเสนอปากเปล่า (Oral)',
+          posterSectionTitle: '1. การนำเสนอโปสเตอร์ (Poster)',
           oralSearchPlaceholder: 'ค้นหารหัส Oral ชื่อผู้นำเสนอ หรือหัวข้อ...',
           posterSearchPlaceholder: 'ค้นหารหัส Poster หรือชื่อผู้นำเสนอ...',
           searchBtnText: 'ค้นหา',
@@ -2506,8 +2507,8 @@
           lightboxFallbackSub: 'Nếu ảnh chưa hiển thị, vui lòng tải bản PDF bên dưới.',
           abstractCardTitle: '2. Tra cứu Tóm tắt Khoa học (Abstract Search)',
           abstractCardDesc: 'Tìm kiếm nhanh bài báo cáo Oral và Poster. Nhập mã bài hoặc tên tác giả vào mục tương ứng bên dưới.',
-          oralSectionTitle: '1. Báo cáo Oral',
-          posterSectionTitle: '2. Báo cáo Poster',
+          oralSectionTitle: '2. Báo cáo Oral',
+          posterSectionTitle: '1. Báo cáo Poster',
           oralSearchPlaceholder: 'Nhập mã bài, tên tác giả hoặc tiêu đề...',
           posterSearchPlaceholder: 'Nhập mã Poster hoặc tên tác giả...',
           searchBtnText: 'Tìm',
@@ -3601,7 +3602,7 @@
     // Register Service Worker for PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=2.25').then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=2.26').then(reg => {
           reg.update();
         }).catch(err => {
           console.log('SW registration note: ', err);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aacrt-guide-v2.25';
+const CACHE_NAME = 'aacrt-guide-v2.26';
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './docs/abstracts_index.json',
