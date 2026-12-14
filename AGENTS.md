@@ -32,6 +32,7 @@
 - [x] 階段十六：優化問答分廳路由、新增第 18 題摘要檢索指引與秀給外賓長文防誤觸（將第 3 題移至第 14 題後防提前攔截試片室/海報、新增第 18 題四語論文摘要檢索指引、`#show-guest-modal` 改為 `max-h-[72dvh]` 可滾動且 `stopPropagation()` 防誤觸關閉、口頭發表搜尋納入題目與會議室、冷卻縮短至 `1500ms` 並四語化，PWA 快取推進為 `aacrt-guide-v2.22`）
 - [x] 階段十七：打通第 2 層雲端 Gemini 3.8 Flash 實戰對話與三重費用落日保險（建立 AI Studio 專屬金鑰 `AACRT-2027` 並設定 Google Cloud 強制支出上限 `NT$2,000`＋確認預付餘額 `$600 TWD`、將 `gas/Code.js` 從 `gemini-2.5-flash` 升級為 `gemini-3.8-flash` 並部署至 GAS `13 版`實測四語回覆成功、新增 `installKeyRevokeTrigger` / `revokeGeminiKey` 排程於 2027/04/27 00:30 自動刪除 `GEMINI_API_KEY` 與 `testGeminiConnection` 診斷函式）
 - [x] 階段十八：海報／口頭點開看圖、卡片重排、6 國語言全面升級與行程 Excel 母檔建置（建立 `docs/posters/` 與 `docs/orals/` 並支援通用雙指縮放燈箱點圖預覽與無圖降級；將論文摘要檢索卡片移至第 2 張並順延序號；新增泰語 `th` 與越南語 `vi` 升級 6 國語言含 Google Fonts、語音輸入朗讀、19 題大腦與 GAS 6 語跑馬燈/Gemini 實測通過；依 `2027 AACRT_1026.pdf` 產出 40 筆 `Excel-我的行程-2027 AACRT.xlsx` 母檔，PWA 快取推進為 `aacrt-guide-v2.24`）
+- [x] 階段十九：海報發表置頂微調與 12/09 最新三日行程同步（將海報發表置頂並微調卡片全名與「檢視」按鈕為 `v2.26`；依 `2027 AACRT_12.09.docx` 更新 `Excel-我的行程-2027 AACRT.xlsx` 至 48 筆並同步回 `index.html` `CONFERENCE_SESSIONS`，PWA 快取推進為 `aacrt-guide-v2.27`）
 
 ## 資料夾結構
 ```text
